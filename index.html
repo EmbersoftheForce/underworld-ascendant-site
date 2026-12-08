@@ -5,561 +5,213 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Star Wars: Embers of the Force — Underworld Ascendant</title>
   <meta name="description" content="A custom Core3 Star Wars Galaxies experience. Cinematic, gritty, mythic. Power has a cost." />
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    :root {
-      --bg-void: #08090d;
-      --bg-panel: #0e1017;
-      --bg-panel-elevated: #141822;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-ember: rgba(232, 122, 36, 0.38);
-      --text-main: #edeae4;
-      --text-muted: #a1a6b3;
-      --text-dim: #686e7d;
-      --ember: #e87a24;
-      --ember-glow: #f59e0b;
-      --status-dev: #eab308;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-void);
-      color: var(--text-main);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.6;
-    }
-
-    body {
-      background-color: var(--bg-void);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, .brand-title {
-      font-family: 'Cinzel', Georgia, serif;
-      letter-spacing: 0.04em;
-    }
-
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 50;
-      background: rgba(8, 9, 13, 0.78);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 72px;
-      gap: 16px;
-    }
-
-    .brand { display: flex; align-items: center; gap: 12px; }
-
-    .emblem {
-      width: 38px; height: 38px;
-      border-radius: 6px;
-      border: 1px solid var(--border-ember);
-      background: radial-gradient(circle at center, rgba(232, 122, 36, 0.25), #0b0d12);
-      display: grid;
-      place-items: center;
-      color: var(--ember-glow);
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      box-shadow: 0 0 20px rgba(232, 122, 36, 0.2);
-    }
-
-    .brand-text { display: flex; flex-direction: column; }
-    .brand-title { font-size: 0.98rem; font-weight: 700; color: #fff; line-height: 1.15; }
-    .brand-sub { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ember); }
-
-    nav ul { display: flex; list-style: none; gap: 28px; }
-    nav a { font-size: 0.88rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
-    nav a:hover { color: #fff; }
-
-    .nav-actions { display: flex; align-items: center; gap: 12px; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 4px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #d96b1c, #9a3412);
-      color: #fff;
-      border-color: rgba(245, 158, 11, 0.45);
-      box-shadow: 0 4px 24px rgba(232, 122, 36, 0.28);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #e87a24, #b91c1c);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: rgba(14, 16, 23, 0.85);
-      backdrop-filter: blur(8px);
-      color: var(--text-main);
-      border-color: rgba(255, 255, 255, 0.16);
-    }
-
-    .btn-secondary:hover { border-color: var(--border-ember); color: #fff; }
-
-    .hero {
-      position: relative;
-      min-height: 92vh;
-      display: flex;
-      align-items: center;
-      padding: 130px 0 110px;
-      background-image: url('hero-bg.png');
-      background-size: cover;
-      background-position: 68% center;
-      background-repeat: no-repeat;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(8, 9, 13, 0.92) 0%, rgba(8, 9, 13, 0.74) 44%, rgba(8, 9, 13, 0.22) 78%, rgba(8, 9, 13, 0.48) 100%),
-        linear-gradient(180deg, rgba(8, 9, 13, 0.55) 0%, transparent 28%, transparent 68%, var(--bg-void) 100%);
-      pointer-events: none;
-    }
-
-    .hero-content { position: relative; z-index: 2; max-width: 640px; }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.22em;
-      color: var(--ember-glow);
-      margin-bottom: 16px;
-    }
-
-    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--ember); }
-
-    .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 4.1rem);
-      font-weight: 800;
-      line-height: 1.06;
-      color: #fff;
-      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85);
-      margin-bottom: 10px;
-    }
-
-    .hero-subtitle {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.05rem, 2vw, 1.38rem);
-      color: var(--ember);
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
-    }
-
-    .hero-tagline {
-      font-size: 1.28rem;
-      font-weight: 600;
-      color: #fff;
-      border-left: 3px solid var(--ember);
-      padding-left: 16px;
-      margin-bottom: 18px;
-    }
-
-    .hero-desc {
-      color: #d0d3dc;
-      font-size: 1.02rem;
-      margin-bottom: 32px;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
-    }
-
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
-
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px 24px;
-      font-size: 0.83rem;
-      color: #c2c6d1;
-    }
-
-    .hero-pills span { display: flex; align-items: center; gap: 8px; }
-    .hero-pills span::before { content: "◆"; color: var(--ember); font-size: 0.65rem; }
-
-    .telemetry-bar { position: relative; z-index: 5; margin-top: -36px; margin-bottom: 56px; }
-
-    .telemetry-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      background: rgba(14, 16, 23, 0.94);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-ember);
-      border-radius: 6px;
-      overflow: hidden;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
-    }
-
-    .telemetry-cell {
-      padding: 20px 24px;
-      border-right: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .telemetry-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--text-dim);
-      margin-bottom: 6px;
-    }
-
-    .telemetry-value {
-      font-size: 1.02rem;
-      font-weight: 600;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .status-dot {
-      width: 9px; height: 9px;
-      border-radius: 50%;
-      background: var(--status-dev);
-      box-shadow: 0 0 10px var(--status-dev);
-    }
-
-    section { padding: 68px 0; border-bottom: 1px solid var(--border-subtle); }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-
-    .section-tag {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--ember);
-      display: block;
-      margin-bottom: 6px;
-    }
-
-    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); color: #fff; }
-    .section-note { color: var(--text-muted); max-width: 520px; font-size: 0.94rem; }
-
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; }
-
-    .card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 26px;
-      transition: border-color 0.2s ease;
-    }
-
-    .card:hover { border-color: var(--border-ember); }
-    .card-num { font-size: 0.72rem; letter-spacing: 0.16em; color: var(--ember); margin-bottom: 10px; display: block; }
-    .card h3 { font-size: 1.15rem; color: #fff; margin-bottom: 10px; }
-    .card p { color: var(--text-muted); font-size: 0.92rem; }
-
-    .mech-list { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .mech-list li {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      padding-left: 14px;
-      border-left: 2px solid rgba(232, 122, 36, 0.45);
-    }
-    .mech-list strong { color: var(--text-main); }
-
-    .field-guide {
-      background: linear-gradient(180deg, var(--bg-panel-elevated), var(--bg-panel));
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .field-guide-id { font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-dim); }
-
-    .combat-table-wrap {
-      overflow-x: auto;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-    }
-
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
-    th {
-      padding: 14px 20px;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--ember);
-
-border-bottom: 1px solid var(--border-subtle);
-background: var(--bg-panel-elevated);
-}
-td { padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); color: var(--text-muted); vertical-align: top; }
-td:first-child { font-weight: 600; color: #fff; white-space: nowrap; }
-tr:last-child td { border-bottom: none; }
-.jtl-banner {
-margin-top: 24px;
-padding: 26px;
-border-radius: 6px;
-background: linear-gradient(90deg, rgba(232, 122, 36, 0.12), rgba(14, 16, 23, 0.95));
-border: 1px solid var(--border-ember);
-display: flex;
-flex-wrap: wrap;
-align-items: center;
-justify-content: space-between;
-gap: 18px;
-}
-footer { padding: 48px 0 64px; color: var(--text-dim); font-size: 0.84rem; }
-.footer-top {
-display: flex;
-flex-wrap: wrap;
-justify-content: space-between;
-align-items: center;
-gap: 20px;
-padding-bottom: 24px;
-border-bottom: 1px solid var(--border-subtle);
-margin-bottom: 24px;
-}
-.footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
-.footer-links a:hover { color: var(--text-main); }
-.modal-backdrop {
-position: fixed;
-inset: 0;
-background: rgba(0, 0, 0, 0.8);
-backdrop-filter: blur(6px);
-display: none;
-align-items: center;
-justify-content: center;
-padding: 20px;
-z-index: 100;
-}
-.modal-backdrop.open { display: flex; }
-.modal {
-background: var(--bg-panel-elevated);
-border: 1px solid var(--border-ember);
-border-radius: 8px;
-max-width: 520px;
-width: 100%;
-padding: 28px;
-position: relative;
-}
-.modal-close {
-position: absolute;
-top: 16px; right: 18px;
-background: none;
-border: none;
-color: var(--text-muted);
-font-size: 1.4rem;
-cursor: pointer;
-}
-@media (max-width: 820px) {
-nav { display: none; }
-.grid-2 { grid-template-columns: 1fr; }
-.hero { background-position: 75% center; min-height: 85vh; }
-.hero::before {
-background: linear-gradient(180deg, rgba(8, 9, 13, 0.78) 0%, rgba(8, 9, 13, 0.84) 65%, var(--bg-void) 100%);
-}
-}
-
-
-EF
-
-EMBERS OF THE FORCE
-Underworld Ascendant
-
-• Philosophy
-• Core Systems
-• Field Guides
-• Roadmap
-Discord
-Join Alpha
-
-
-Custom Core3 Star Wars Galaxies
-Embers of the Force
-Underworld Ascendant
-"Power has a cost."
-A cinematic, gritty, and mythic pre-CU galaxy where every choice leaves a mark. Not a theme-park MMO—a dangerous, living underworld governed by Heat, syndicates, and player interdependence.
-Launcher & Test Access
-Join Community Discord
-Core3 Pre-CU Foundation
-Systemic Heat & Consequences
-Syndicate Power Structures
-The Hunted Jedi Lifecycle
-
-
-Galaxy Status
-Local Alpha / Dev Build
-
-
-Engine Core
-SWGEmu Core3 (Custom)
-
-
-Primary Gravity Hubs
-Mos Eisley & Theed
-
-
-Active Milestone
-Heat, Syndicates & Combat
-
-
-Lead Dev North Star
-Core Design Philosophy
-Every mechanic is measured against immersion, tension, and lore before spreadsheet optimization.
-TENET 01
-Theme Over Efficiency
-If a system is mathematically optimal but breaks immersion, tension, or lore, it is cut. Spreadsheets do not dictate gameplay.
-TENET 02
-Living Galaxy
-The server is not a lobby. Physical travel and population density matter. Iconic NPC cities like Mos Eisley and Theed remain the centers of gravity.
-TENET 03
-Conflict Without Toxicity
-PvP is optional; conflict is unavoidable. Pressure comes from living world systems—Heat, faction presence, and syndicates—not just other players.
-TENET 04
-Anti-Ubiquity
-We do not ban powerful things like Jedi or high-tier contraband—we make them heavy with consequence and risk so they self-regulate naturally.
-World Architecture
-Key Mechanics & Systems
-Interlocking risk, social reliance, and underworld progression built directly into Core3.
-SYSTEM 01
-The Living City (Hubs)
-Iconic NPC cities drive natural player flow and carry distinct identities.
-• Mos Eisley: The Underworld Hub—high risk, high reward, gambling, smuggling contacts, and black markets.
-• Player Cities: Cultural, social, and guild hubs—never mechanical replacements offering superior services over NPC cities.
-SYSTEM 02
-The Heat System
-Replaces forced PvP with systemic, escalating world consequence.
-• Triggers: Open Jedi use, smuggling, violent crime, and moving restricted goods generate Heat.
-• Escalation: Rising Heat deploys Inquisitors, Bounty Hunters, Syndicate hit squads, Imperial patrols, and trade interdictions.
-SYSTEM 04
-The Syndicates
-Parallel power structures operating alongside the Rebel Alliance and Galactic Empire.
-• Factions: Bounty Hunters Guild, Smugglers Alliance, and the Hutt Cartel.
-• Progression: Story mission arcs, reputation tiers, black-market access, and episodic Chapters.
-SYSTEM 03
-Professions & Interdependence
-Roles, not DPS lanes. Every profession provides vital services others depend on, backed by an expensive NPC baseline so low-pop hours remain playable.
-• Smugglers: Clean Heat, bypass inspections, and move restricted contraband.
-• Doctors: Heal persistent "Trauma" accumulated from high-risk combat.
-• Entertainers: Reduce mental stress, exposure, and fatigue.
-• Bounty Hunters: Act as the systemic pressure and enforcement arm of the galaxy.
-SYSTEM 05
-Jedi — The Myth
-Present in the galaxy, but rare, feared, and hunted. Visibility equals danger.
-• High-Stakes Lifestyle: Not a standard class pick, and not balanced around symmetrical PvP duels.
-• Formidable & Hunted: Powerful against PvE threats and hard to kill, yet relentlessly pursued by world systems and hunters.
-• The Beginning: Unlocking Jedi is not the end of the game—it is the start of the "Hunted" lifecycle.
-Survival Dossiers
-Field Guides
-Essential briefings before stepping onto the streets of Mos Eisley.
-FIELD GUIDE 001
-Managing Your Heat
-Every illegal run or Force manifestation leaves a trail. Learn how to lay low, hire a Smuggler to scrub your profile, or prepare for Imperial interdiction.
-Review Heat Mechanics →
-FIELD GUIDE 002
-Trauma & Recovery
-Surviving a firefight is only half the battle. Seek out player Doctors and cantina Entertainers to clear persistent Trauma and exposure before your next contract.
-Explore Profession Roles →
-FIELD GUIDE 003
-Syndicate Chapters
-Align with the Hutt Cartel, Smugglers Alliance, or Bounty Hunters Guild to unlock black-market vendors, narrative chapters, and high-stakes underworld contracts.
-Follow Dev Logs on Discord →
-
-
-Development Horizon
-Combat Overhaul & Roadmap
-Profession identity over raw DPS—each combat discipline owns a distinct tactical role.
-
-Discipline	Tactical Identity	Core Mechanics & Trade-Offs
-Pistoleer
-	Mobile Crowd Control & Disruption	Short-duration CC debuffs and high mobility, balanced by lower baseline raw damage.
-Carbineer
-	Mid-Range Suppression	Sustained target debuffing relying on continuous suppression states rather than precision burst strikes.
-Rifleman
-	Long-Range Precision	Devastating opening strikes; heavily penalized in accuracy and damage when moving or pressured in close quarters.
-Teräs Käsi Master
-	Burst Melee	High burst melee output constrained by heavy action drain and recovery windows.
-Swordsman
-	Frontline Sustained Melee	Consistent pressure loops with moderate action costs, avoiding extreme burst spikes.
-Pikeman
-	Area Denial & Anti-Charge	Controls space by interrupting enemy target vectors and enforcing tactical positioning.
-Fencer
-	Evasive Counter-Striker	High defense modifiers and riposte triggers designed to wear down targets through dueling attrition.
-
-ROADMAP MILESTONE 02
-Jump to Lightspeed (JTL) Integration
-Planned space integration governed by the exact same underworld rules: high-risk smuggling lanes, contraband blockades, and escalating galactic Heat.
-PLANNED
-
-EF
-
-EMBERS OF THE FORCE
-Underworld Ascendant // Core3
-
-Philosophy
-Mechanics
-Field Guides
-Roadmap
-Discord
-
-Unofficial, non-commercial fan project built on SWGEmu Core3. Star Wars: Embers of the Force is not affiliated with or endorsed by Lucasfilm Ltd., Disney, or Electronic Arts.
-×
-Launcher Uplink
-Alpha & Dev Environment
-is currently in active Core3 local development. Public server hosting, account registration, and launcher downloads will go live once closed alpha testing opens.
-• Follow Progress: Dev updates, Heat system tests, and combat prototypes are posted in Discord.
-• Early Testers: Join the community server to apply for upcoming closed alpha waves.
-Join Discord Server
-Close
-
-
-function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-function closeModalOnBg(e) {
-if (e.target.classList.contains('modal-backdrop')) e.target.classList.remove('open');
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="emblem">EF</div>
+        <div class="brand-text">
+          <span class="brand-title">EMBERS OF THE FORCE</span>
+          <span class="brand-sub">Underworld Ascendant</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#systems">Core Systems</a></li>
+          <li><a href="#field-guides">Field Guides</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://discord.gg/YOUR_DISCORD_INVITE" target="_blank" rel="noopener" class="btn btn-secondary">Discord</a>
+        <button class="btn btn-primary" onclick="openModal('alphaModal')">Join Alpha</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow mono">Custom Core3 Star Wars Galaxies</div>
+        <h1>Embers of the Force</h1>
+        <div class="hero-subtitle">Underworld Ascendant</div>
+
+        <p class="hero-tagline">"Power has a cost."</p>
+        <p class="hero-desc">
+          A cinematic, gritty, and mythic pre-CU galaxy where every choice leaves a mark. Not a theme-park MMO—a dangerous, living underworld governed by Heat, syndicates, and player interdependence.
+        </p>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="openModal('alphaModal')">Launcher &amp; Test Access</button>
+          <a href="https://discord.gg/YOUR_DISCORD_INVITE" target="_blank" rel="noopener" class="btn btn-secondary">Join Community Discord</a>
+        </div>
+
+        <div class="hero-pills">
+          <span>Core3 Pre-CU Foundation</span>
+          <span>Systemic Heat &amp; Consequences</span>
+          <span>Syndicate Power Structures</span>
+          <span>The Hunted Jedi Lifecycle</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container telemetry-bar">
+    <div class="telemetry-grid">
+      <div class="telemetry-cell">
+        <div class="telemetry-label mono">Galaxy Status</div>
+        <div class="telemetry-value">
+          <span class="status-dot"></span>
+          <span>Local Alpha / Dev Build</span>
+        </div>
+      </div>
+      <div class="telemetry-cell">
+        <div class="telemetry-label mono">Engine Core</div>
+        <div class="telemetry-value">SWGEmu Core3 (Custom)</div>
+      </div>
+      <div class="telemetry-cell">
+        <div class="telemetry-label mono">Primary Gravity Hubs</div>
+        <div class="telemetry-value">Mos Eisley &amp; Theed</div>
+      </div>
+      <div class="telemetry-cell">
+        <div class="telemetry-label mono">Active Milestone</div>
+        <div class="telemetry-value">Heat, Syndicates &amp; Combat</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="philosophy">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag mono">Lead Dev North Star</span>
+          <h2>Core Design Philosophy</h2>
+        </div>
+        <p class="section-note">
+          Every mechanic is measured against immersion, tension, and lore before spreadsheet optimization.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card">
+          <span class="card-num mono">TENET 01</span>
+          <h3>Theme Over Efficiency</h3>
+          <p>If a system is mathematically optimal but breaks immersion, tension, or lore, it is cut. Spreadsheets do not dictate gameplay.</p>
+        </article>
+        <article class="card">
+          <span class="card-num mono">TENET 02</span>
+          <h3>Living Galaxy</h3>
+          <p>The server is not a lobby. Physical travel and population density matter. Iconic NPC cities like Mos Eisley and Theed remain the centers of gravity.</p>
+        </article>
+        <article class="card">
+          <span class="card-num mono">TENET 03</span>
+          <h3>Conflict Without Toxicity</h3>
+          <p>PvP is optional; conflict is unavoidable. Pressure comes from living world systems—Heat, faction presence, and syndicates—not just other players.</p>
+        </article>
+        <article class="card">
+          <span class="card-num mono">TENET 04</span>
+          <h3>Anti-Ubiquity</h3>
+          <p>We do not ban powerful things like Jedi or high-tier contraband—we make them heavy with consequence and risk so they self-regulate naturally.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="systems">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag mono">World Architecture</span>
+          <h2>Key Mechanics &amp; Systems</h2>
+        </div>
+        <p class="section-note">
+          Interlocking risk, social reliance, and underworld progression built directly into Core3.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-num mono">SYSTEM 01</span>
+          <h3>The Living City (Hubs)</h3>
+          <p>Iconic NPC cities drive natural player flow and carry distinct identities.</p>
+          <ul class="mech-list">
+            <li><strong>Mos Eisley:</strong> The Underworld Hub—high risk, high reward, gambling, smuggling contacts, and black markets.</li>
+            <li><strong>Player Cities:</strong> Cultural, social, and guild hubs—never mechanical replacements offering superior services over NPC cities.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="card-num mono">SYSTEM 02</span>
+          <h3>The Heat System</h3>
+          <p>Replaces forced PvP with systemic, escalating world consequence.</p>
+          <ul class="mech-list">
+            <li><strong>Triggers:</strong> Open Jedi use, smuggling, violent crime, and moving restricted goods generate Heat.</li>
+            <li><strong>Escalation:</strong> Rising Heat deploys Inquisitors, Bounty Hunters, Syndicate hit squads, Imperial patrols, and trade interdictions.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="card-num mono">SYSTEM 04</span>
+          <h3>The Syndicates</h3>
+          <p>Parallel power structures operating alongside the Rebel Alliance and Galactic Empire.</p>
+          <ul class="mech-list">
+            <li><strong>Factions:</strong> Bounty Hunters Guild, Smugglers Alliance, and the Hutt Cartel.</li>
+            <li><strong>Progression:</strong> Story mission arcs, reputation tiers, black-market access, and episodic Chapters.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="grid-2" style="margin-top: 20px;">
+        <article class="card">
+          <span class="card-num mono">SYSTEM 03</span>
+          <h3>Professions &amp; Interdependence</h3>
+          <p>Roles, not DPS lanes. Every profession provides vital services others depend on, backed by an expensive NPC baseline so low-pop hours remain playable.</p>
+          <ul class="mech-list">
+            <li><strong>Smugglers:</strong> Clean Heat, bypass inspections, and move restricted contraband.</li>
+            <li><strong>Doctors:</strong> Heal persistent "Trauma" accumulated from high-risk combat.</li>
+            <li><strong>Entertainers:</strong> Reduce mental stress, exposure, and fatigue.</li>
+            <li><strong>Bounty Hunters:</strong> Act as the systemic pressure and enforcement arm of the galaxy.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="card-num mono">SYSTEM 05</span>
+          <h3>Jedi — The Myth</h3>
+          <p>Present in the galaxy, but rare, feared, and hunted. Visibility equals danger.</p>
+          <ul class="mech-list">
+            <li><strong>High-Stakes Lifestyle:</strong> Not a standard class pick, and not balanced around symmetrical PvP duels.</li>
+            <li><strong>Formidable &amp; Hunted:</strong> Powerful against PvE threats and hard to kill, yet relentlessly pursued by world systems and hunters.</li>
+            <li><strong>The Beginning:</strong> Unlocking Jedi is not the end of the game—it is the start of the "Hunted" lifecycle.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="field-guides">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag mono">Survival Dossiers</span>
+          <h2>Field Guides</h2>
+        </div>
+        <p class="section-note">
+          Essential briefings before stepping onto the streets of Mos Eisley.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="field-guide">
+          <div>
+            <div class="field-guide-id mono">FIELD GUIDE 001</div>
+            <h3 style="margin-top: 8px; color: #fff;">Managing Your Heat</h3>
+            <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.92rem;">
