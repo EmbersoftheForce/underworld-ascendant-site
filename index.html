@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Star Wars: Embers of the Force — Underworld Ascendant</title>
   <meta name="description" content="A custom Core3 Star Wars Galaxies experience. Cinematic, gritty, mythic. Power has a cost." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -32,7 +32,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="https://discord.gg/YOUR_DISCORD_INVITE" target="_blank" rel="noopener" class="btn btn-secondary">Discord</a>
+        <a href="https://discord.gg" target="_blank" rel="noopener" class="btn btn-secondary">Discord</a>
         <button class="btn btn-primary" onclick="openModal('alphaModal')">Join Alpha</button>
       </div>
     </div>
@@ -52,7 +52,7 @@
 
         <div class="hero-cta">
           <button class="btn btn-primary" onclick="openModal('alphaModal')">Launcher &amp; Test Access</button>
-          <a href="https://discord.gg/YOUR_DISCORD_INVITE" target="_blank" rel="noopener" class="btn btn-secondary">Join Community Discord</a>
+          <a href="https://discord.gg" target="_blank" rel="noopener" class="btn btn-secondary">Join Community Discord</a>
         </div>
 
         <div class="hero-pills">
@@ -196,7 +196,6 @@
       </div>
     </div>
   </section>
-
   <section id="field-guides">
     <div class="container">
       <div class="section-head">
@@ -215,3 +214,168 @@
             <div class="field-guide-id mono">FIELD GUIDE 001</div>
             <h3 style="margin-top: 8px; color: #fff;">Managing Your Heat</h3>
             <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.92rem;">
+              Every illegal run or Force manifestation leaves a trail. Learn how to lay low, hire a Smuggler to scrub your profile, or prepare for Imperial interdiction.
+            </p>
+          </div>
+          <a href="#systems" style="color: var(--ember-glow); font-size: 0.86rem; font-weight: 600;">Review Heat Mechanics &rarr;</a>
+        </div>
+
+        <div class="field-guide">
+          <div>
+            <div class="field-guide-id mono">FIELD GUIDE 002</div>
+            <h3 style="margin-top: 8px; color: #fff;">Trauma &amp; Recovery</h3>
+            <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.92rem;">
+              Surviving a firefight is only half the battle. Seek out player Doctors and cantina Entertainers to clear persistent Trauma and exposure before your next contract.
+            </p>
+          </div>
+          <a href="#systems" style="color: var(--ember-glow); font-size: 0.86rem; font-weight: 600;">Explore Profession Roles &rarr;</a>
+        </div>
+
+        <div class="field-guide">
+          <div>
+            <div class="field-guide-id mono">FIELD GUIDE 003</div>
+            <h3 style="margin-top: 8px; color: #fff;">Syndicate Chapters</h3>
+            <p style="margin-top: 10px; color: var(--text-muted); font-size: 0.92rem;">
+              Align with the Hutt Cartel, Smugglers Alliance, or Bounty Hunters Guild to unlock black-market vendors, narrative chapters, and high-stakes underworld contracts.
+            </p>
+          </div>
+          <a href="https://discord.gg" target="_blank" rel="noopener" style="color: var(--ember-glow); font-size: 0.86rem; font-weight: 600;">Follow Dev Logs on Discord &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag mono">Development Horizon</span>
+          <h2>Combat Overhaul &amp; Roadmap</h2>
+        </div>
+        <p class="section-note">
+          Profession identity over raw DPS—each combat discipline owns a distinct tactical role.
+        </p>
+      </div>
+
+      <div class="combat-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Discipline</th>
+              <th>Tactical Identity</th>
+              <th>Core Mechanics &amp; Trade-Offs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pistoleer</td>
+              <td>Mobile Crowd Control &amp; Disruption</td>
+              <td>Short-duration CC debuffs and high mobility, balanced by lower baseline raw damage.</td>
+            </tr>
+            <tr>
+              <td>Carbineer</td>
+              <td>Mid-Range Suppression</td>
+              <td>Sustained target debuffing relying on continuous suppression states rather than precision burst strikes.</td>
+            </tr>
+            <tr>
+              <td>Rifleman</td>
+              <td>Long-Range Precision</td>
+              <td>Devastating opening strikes; heavily penalized in accuracy and damage when moving or pressured in close quarters.</td>
+            </tr>
+            <tr>
+              <td>Teräs Käsi Master</td>
+              <td>Burst Melee</td>
+              <td>High burst melee output constrained by heavy action drain and recovery windows.</td>
+            </tr>
+            <tr>
+              <td>Swordsman</td>
+              <td>Frontline Sustained Melee</td>
+              <td>Consistent pressure loops with moderate action costs, avoiding extreme burst spikes.</td>
+            </tr>
+            <tr>
+              <td>Pikeman</td>
+              <td>Area Denial &amp; Anti-Charge</td>
+              <td>Controls space by interrupting enemy target vectors and enforcing tactical positioning.</td>
+            </tr>
+            <tr>
+              <td>Fencer</td>
+              <td>Evasive Counter-Striker</td>
+              <td>High defense modifiers and riposte triggers designed to wear down targets through dueling attrition.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="jtl-banner">
+        <div>
+          <span class="mono" style="font-size: 0.74rem; letter-spacing: 0.16em; color: var(--ember-glow);">ROADMAP MILESTONE 02</span>
+          <h3 style="color: #fff; margin-top: 4px;">Jump to Lightspeed (JTL) Integration</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 6px; max-width: 720px;">
+            Planned space integration governed by the exact same underworld rules: high-risk smuggling lanes, contraband blockades, and escalating galactic Heat.
+          </p>
+        </div>
+        <span class="mono" style="padding: 8px 14px; border: 1px solid var(--border-ember); border-radius: 4px; font-size: 0.78rem; color: var(--ember-glow);">PLANNED</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="brand">
+          <div class="emblem">EF</div>
+          <div class="brand-text">
+            <span class="brand-title">EMBERS OF THE FORCE</span>
+            <span class="brand-sub">Underworld Ascendant // Core3</span>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#philosophy">Philosophy</a>
+          <a href="#systems">Mechanics</a>
+          <a href="#field-guides">Field Guides</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="https://discord.gg" target="_blank" rel="noopener">Discord</a>
+        </div>
+      </div>
+
+      <p>
+        Unofficial, non-commercial fan project built on SWGEmu Core3. Star Wars: Embers of the Force is not affiliated with or endorsed by Lucasfilm Ltd., Disney, or Electronic Arts.
+      </p>
+    </div>
+  </footer>
+
+  <div id="alphaModal" class="modal-backdrop" onclick="closeModalOnBg(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" onclick="closeModal('alphaModal')" aria-label="Close modal">&times;</button>
+      <span class="mono" style="font-size: 0.72rem; letter-spacing: 0.18em; color: var(--ember-glow);">LAUNCHER UPLINK</span>
+      <h3 id="modalTitle" style="color: #fff; font-size: 1.4rem; margin-top: 6px;">Alpha &amp; Dev Environment</h3>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 12px;">
+        <strong>Embers of the Force</strong> is currently in active Core3 local development. Public server hosting, account registration, and launcher downloads will go live once closed alpha testing opens.
+      </p>
+      <ul class="mech-list" style="margin-top: 16px;">
+        <li><strong>Follow Progress:</strong> Dev updates, Heat system tests, and combat prototypes are posted in Discord.</li>
+        <li><strong>Early Testers:</strong> Join the community server to apply for upcoming closed alpha waves.</li>
+      </ul>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px;">
+        <a href="https://discord.gg" target="_blank" rel="noopener" class="btn btn-primary">Join Discord Server</a>
+        <button class="btn btn-secondary" onclick="closeModal('alphaModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    function closeModalOnBg(e) {
+      if (e.target.classList.contains('modal-backdrop')) {
+        e.target.classList.remove('open');
+      }
+    }
+  </script>
+</body>
+</html>
