@@ -278,7 +278,6 @@ nav a:hover {
   color: var(--ember);
   font-size: 0.65rem;
 }
-
 .telemetry-bar {
   position: relative;
   z-index: 5;
@@ -564,10 +563,12 @@ footer {
   font-size: 1.4rem;
   cursor: pointer;
 }
+
 @media (max-width: 820px) {
-nav { display: none; }
-.grid-2 { grid-template-columns: 1fr; }
-.hero { background-position: 75% center; min-height: 85vh; }
-.hero::before {
-background: linear-gradient(180deg, rgba(8, 9, 13, 0.78) 0%, rgba(8, 9, 13, 0.84) 65%, var(--bg-void) 100%);
+  nav { display: none; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .hero { background-position: 75% center; min-height: 85vh; }
+  .hero::before {
+    background: linear-gradient(180deg, rgba(8, 9, 13, 0.78) 0%, rgba(8, 9, 13, 0.84) 65%, var(--bg-void) 100%);
+  }
 }
