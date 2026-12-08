@@ -20,15 +20,10 @@
       --text-dim: #686e7d;
       --ember: #e87a24;
       --ember-glow: #f59e0b;
-      --crimson: #b91c1c;
       --status-dev: #eab308;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
@@ -49,14 +44,8 @@
       letter-spacing: 0.04em;
     }
 
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    a { color: inherit; text-decoration: none; }
 
     .container {
       max-width: 1180px;
@@ -64,14 +53,11 @@
       padding: 0 24px;
     }
 
-    /* Sticky Glass Navigation */
     header {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 50;
-      background: rgba(8, 9, 13, 0.72);
+      background: rgba(8, 9, 13, 0.78);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
     }
@@ -84,66 +70,31 @@
       gap: 16px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .emblem {
-      width: 38px;
-      height: 38px;
+      width: 38px; height: 38px;
       border-radius: 6px;
       border: 1px solid var(--border-ember);
       background: radial-gradient(circle at center, rgba(232, 122, 36, 0.25), #0b0d12);
       display: grid;
       place-items: center;
+      color: var(--ember-glow);
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
       box-shadow: 0 0 20px rgba(232, 122, 36, 0.2);
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-title { font-size: 0.98rem; font-weight: 700; color: #fff; line-height: 1.15; }
+    .brand-sub { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ember); }
 
-    .brand-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.15;
-    }
+    nav ul { display: flex; list-style: none; gap: 28px; }
+    nav a { font-size: 0.88rem; font-weight: 500; color: var(--text-muted); transition: color 0.2s; }
+    nav a:hover { color: #fff; }
 
-    .brand-sub {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--ember);
-    }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
 
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 28px;
-    }
-
-    nav a {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      transition: color 0.2s;
-    }
-
-    nav a:hover {
-      color: #fff;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -177,26 +128,20 @@
       border-color: rgba(255, 255, 255, 0.16);
     }
 
-    .btn-secondary:hover {
-      border-color: var(--border-ember);
-      color: #fff;
-    }
+    .btn-secondary:hover { border-color: var(--border-ember); color: #fff; }
 
-    /* HERO WITH YOUR ARTWORK */
     .hero {
       position: relative;
       min-height: 92vh;
       display: flex;
       align-items: center;
       padding: 130px 0 110px;
-      /* SWAP YOUR BACKGROUND FILENAME HERE IF NEEDED */
       background-image: url('hero-bg.png');
       background-size: cover;
       background-position: 68% center;
       background-repeat: no-repeat;
     }
 
-    /* Left-weighted dark vignette so text pops while keeping the cloaked figure visible */
     .hero::before {
       content: "";
       position: absolute;
@@ -207,11 +152,7 @@
       pointer-events: none;
     }
 
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 640px;
-    }
+    .hero-content { position: relative; z-index: 2; max-width: 640px; }
 
     .eyebrow {
       display: inline-flex;
@@ -224,12 +165,7 @@
       margin-bottom: 16px;
     }
 
-    .eyebrow::before {
-      content: "";
-      width: 26px;
-      height: 1px;
-      background: var(--ember);
-    }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--ember); }
 
     .hero h1 {
       font-size: clamp(2.5rem, 5vw, 4.1rem);
@@ -266,12 +202,7 @@
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
 
-    .hero-cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 36px;
-    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
 
     .hero-pills {
       display: flex;
@@ -281,25 +212,10 @@
       color: #c2c6d1;
     }
 
-    .hero-pills span {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .hero-pills span { display: flex; align-items: center; gap: 8px; }
+    .hero-pills span::before { content: "◆"; color: var(--ember); font-size: 0.65rem; }
 
-    .hero-pills span::before {
-      content: "◆";
-      color: var(--ember);
-      font-size: 0.65rem;
-    }
-
-    /* Server Telemetry Strip (Outer Rim Status Bar) */
-    .telemetry-bar {
-      position: relative;
-      z-index: 5;
-      margin-top: -36px;
-      margin-bottom: 56px;
-    }
+    .telemetry-bar { position: relative; z-index: 5; margin-top: -36px; margin-bottom: 56px; }
 
     .telemetry-grid {
       display: grid;
@@ -336,18 +252,13 @@
     }
 
     .status-dot {
-      width: 9px;
-      height: 9px;
+      width: 9px; height: 9px;
       border-radius: 50%;
       background: var(--status-dev);
       box-shadow: 0 0 10px var(--status-dev);
     }
 
-    /* Sections */
-    section {
-      padding: 68px 0;
-      border-bottom: 1px solid var(--border-subtle);
-    }
+    section { padding: 68px 0; border-bottom: 1px solid var(--border-subtle); }
 
     .section-head {
       display: flex;
@@ -367,74 +278,288 @@
       margin-bottom: 6px;
     }
 
-    .section-head h2 {
-      font-size: clamp(1.6rem, 3vw, 2.25rem);
-      color: #fff;
-    }
+    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); color: #fff; }
+    .section-note { color: var(--text-muted); max-width: 520px; font-size: 0.94rem; }
 
-    .section-note {
-      color: var(--text-muted);
-      max-width: 520px;
-      font-size: 0.94rem;
-    }
-
-    /* Grids & Cards */
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 20px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 24px;
-    }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 24px; }
 
     .card {
       background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       border-radius: 6px;
       padding: 26px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease;
     }
 
-    .card:hover {
-      border-color: var(--border-ember);
-    }
+    .card:hover { border-color: var(--border-ember); }
+    .card-num { font-size: 0.72rem; letter-spacing: 0.16em; color: var(--ember); margin-bottom: 10px; display: block; }
+    .card h3 { font-size: 1.15rem; color: #fff; margin-bottom: 10px; }
+    .card p { color: var(--text-muted); font-size: 0.92rem; }
 
-    .card-num {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      color: var(--ember);
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .card h3 {
-      font-size: 1.15rem;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-    }
-
-    .mech-list {
-      list-style: none;
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .mech-list { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
     .mech-list li {
       font-size: 0.88rem;
+      color: var(--text-muted);
+      padding-left: 14px;
+      border-left: 2px solid rgba(232, 122, 36, 0.45);
+    }
+    .mech-list strong { color: var(--text-main); }
+
+    .field-guide {
+      background: linear-gradient(180deg, var(--bg-panel-elevated), var(--bg-panel));
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .field-guide-id { font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-dim); }
+
+    .combat-table-wrap {
+      overflow-x: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+    }
+
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+    th {
+      padding: 14px 20px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ember);
+
+border-bottom: 1px solid var(--border-subtle);
+background: var(--bg-panel-elevated);
+}
+td { padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); color: var(--text-muted); vertical-align: top; }
+td:first-child { font-weight: 600; color: #fff; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+.jtl-banner {
+margin-top: 24px;
+padding: 26px;
+border-radius: 6px;
+background: linear-gradient(90deg, rgba(232, 122, 36, 0.12), rgba(14, 16, 23, 0.95));
+border: 1px solid var(--border-ember);
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 18px;
+}
+footer { padding: 48px 0 64px; color: var(--text-dim); font-size: 0.84rem; }
+.footer-top {
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+align-items: center;
+gap: 20px;
+padding-bottom: 24px;
+border-bottom: 1px solid var(--border-subtle);
+margin-bottom: 24px;
+}
+.footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+.footer-links a:hover { color: var(--text-main); }
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.8);
+backdrop-filter: blur(6px);
+display: none;
+align-items: center;
+justify-content: center;
+padding: 20px;
+z-index: 100;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+background: var(--bg-panel-elevated);
+border: 1px solid var(--border-ember);
+border-radius: 8px;
+max-width: 520px;
+width: 100%;
+padding: 28px;
+position: relative;
+}
+.modal-close {
+position: absolute;
+top: 16px; right: 18px;
+background: none;
+border: none;
+color: var(--text-muted);
+font-size: 1.4rem;
+cursor: pointer;
+}
+@media (max-width: 820px) {
+nav { display: none; }
+.grid-2 { grid-template-columns: 1fr; }
+.hero { background-position: 75% center; min-height: 85vh; }
+.hero::before {
+background: linear-gradient(180deg, rgba(8, 9, 13, 0.78) 0%, rgba(8, 9, 13, 0.84) 65%, var(--bg-void) 100%);
+}
+}
+
+
+EF
+
+EMBERS OF THE FORCE
+Underworld Ascendant
+
+• Philosophy
+• Core Systems
+• Field Guides
+• Roadmap
+Discord
+Join Alpha
+
+
+Custom Core3 Star Wars Galaxies
+Embers of the Force
+Underworld Ascendant
+"Power has a cost."
+A cinematic, gritty, and mythic pre-CU galaxy where every choice leaves a mark. Not a theme-park MMO—a dangerous, living underworld governed by Heat, syndicates, and player interdependence.
+Launcher & Test Access
+Join Community Discord
+Core3 Pre-CU Foundation
+Systemic Heat & Consequences
+Syndicate Power Structures
+The Hunted Jedi Lifecycle
+
+
+Galaxy Status
+Local Alpha / Dev Build
+
+
+Engine Core
+SWGEmu Core3 (Custom)
+
+
+Primary Gravity Hubs
+Mos Eisley & Theed
+
+
+Active Milestone
+Heat, Syndicates & Combat
+
+
+Lead Dev North Star
+Core Design Philosophy
+Every mechanic is measured against immersion, tension, and lore before spreadsheet optimization.
+TENET 01
+Theme Over Efficiency
+If a system is mathematically optimal but breaks immersion, tension, or lore, it is cut. Spreadsheets do not dictate gameplay.
+TENET 02
+Living Galaxy
+The server is not a lobby. Physical travel and population density matter. Iconic NPC cities like Mos Eisley and Theed remain the centers of gravity.
+TENET 03
+Conflict Without Toxicity
+PvP is optional; conflict is unavoidable. Pressure comes from living world systems—Heat, faction presence, and syndicates—not just other players.
+TENET 04
+Anti-Ubiquity
+We do not ban powerful things like Jedi or high-tier contraband—we make them heavy with consequence and risk so they self-regulate naturally.
+World Architecture
+Key Mechanics & Systems
+Interlocking risk, social reliance, and underworld progression built directly into Core3.
+SYSTEM 01
+The Living City (Hubs)
+Iconic NPC cities drive natural player flow and carry distinct identities.
+• Mos Eisley: The Underworld Hub—high risk, high reward, gambling, smuggling contacts, and black markets.
+• Player Cities: Cultural, social, and guild hubs—never mechanical replacements offering superior services over NPC cities.
+SYSTEM 02
+The Heat System
+Replaces forced PvP with systemic, escalating world consequence.
+• Triggers: Open Jedi use, smuggling, violent crime, and moving restricted goods generate Heat.
+• Escalation: Rising Heat deploys Inquisitors, Bounty Hunters, Syndicate hit squads, Imperial patrols, and trade interdictions.
+SYSTEM 04
+The Syndicates
+Parallel power structures operating alongside the Rebel Alliance and Galactic Empire.
+• Factions: Bounty Hunters Guild, Smugglers Alliance, and the Hutt Cartel.
+• Progression: Story mission arcs, reputation tiers, black-market access, and episodic Chapters.
+SYSTEM 03
+Professions & Interdependence
+Roles, not DPS lanes. Every profession provides vital services others depend on, backed by an expensive NPC baseline so low-pop hours remain playable.
+• Smugglers: Clean Heat, bypass inspections, and move restricted contraband.
+• Doctors: Heal persistent "Trauma" accumulated from high-risk combat.
+• Entertainers: Reduce mental stress, exposure, and fatigue.
+• Bounty Hunters: Act as the systemic pressure and enforcement arm of the galaxy.
+SYSTEM 05
+Jedi — The Myth
+Present in the galaxy, but rare, feared, and hunted. Visibility equals danger.
+• High-Stakes Lifestyle: Not a standard class pick, and not balanced around symmetrical PvP duels.
+• Formidable & Hunted: Powerful against PvE threats and hard to kill, yet relentlessly pursued by world systems and hunters.
+• The Beginning: Unlocking Jedi is not the end of the game—it is the start of the "Hunted" lifecycle.
+Survival Dossiers
+Field Guides
+Essential briefings before stepping onto the streets of Mos Eisley.
+FIELD GUIDE 001
+Managing Your Heat
+Every illegal run or Force manifestation leaves a trail. Learn how to lay low, hire a Smuggler to scrub your profile, or prepare for Imperial interdiction.
+Review Heat Mechanics →
+FIELD GUIDE 002
+Trauma & Recovery
+Surviving a firefight is only half the battle. Seek out player Doctors and cantina Entertainers to clear persistent Trauma and exposure before your next contract.
+Explore Profession Roles →
+FIELD GUIDE 003
+Syndicate Chapters
+Align with the Hutt Cartel, Smugglers Alliance, or Bounty Hunters Guild to unlock black-market vendors, narrative chapters, and high-stakes underworld contracts.
+Follow Dev Logs on Discord →
+
+
+Development Horizon
+Combat Overhaul & Roadmap
+Profession identity over raw DPS—each combat discipline owns a distinct tactical role.
+
+Discipline	Tactical Identity	Core Mechanics & Trade-Offs
+Pistoleer
+	Mobile Crowd Control & Disruption	Short-duration CC debuffs and high mobility, balanced by lower baseline raw damage.
+Carbineer
+	Mid-Range Suppression	Sustained target debuffing relying on continuous suppression states rather than precision burst strikes.
+Rifleman
+	Long-Range Precision	Devastating opening strikes; heavily penalized in accuracy and damage when moving or pressured in close quarters.
+Teräs Käsi Master
+	Burst Melee	High burst melee output constrained by heavy action drain and recovery windows.
+Swordsman
+	Frontline Sustained Melee	Consistent pressure loops with moderate action costs, avoiding extreme burst spikes.
+Pikeman
+	Area Denial & Anti-Charge	Controls space by interrupting enemy target vectors and enforcing tactical positioning.
+Fencer
+	Evasive Counter-Striker	High defense modifiers and riposte triggers designed to wear down targets through dueling attrition.
+
+ROADMAP MILESTONE 02
+Jump to Lightspeed (JTL) Integration
+Planned space integration governed by the exact same underworld rules: high-risk smuggling lanes, contraband blockades, and escalating galactic Heat.
+PLANNED
+
+EF
+
+EMBERS OF THE FORCE
+Underworld Ascendant // Core3
+
+Philosophy
+Mechanics
+Field Guides
+Roadmap
+Discord
+
+Unofficial, non-commercial fan project built on SWGEmu Core3. Star Wars: Embers of the Force is not affiliated with or endorsed by Lucasfilm Ltd., Disney, or Electronic Arts.
+×
+Launcher Uplink
+Alpha & Dev Environment
+is currently in active Core3 local development. Public server hosting, account registration, and launcher downloads will go live once closed alpha testing opens.
+• Follow Progress: Dev updates, Heat system tests, and combat prototypes are posted in Discord.
+• Early Testers: Join the community server to apply for upcoming closed alpha waves.
+Join Discord Server
+Close
+
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function closeModalOnBg(e) {
+if (e.target.classList.contains('modal-backdrop')) e.target.classList.remove('open');
+}
